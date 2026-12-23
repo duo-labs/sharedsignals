@@ -23,7 +23,7 @@ jobs:
     name: check_license_headers_applied
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - uses: docker://ghcr.io/google/addlicense
         name: Run license header check
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     container: node:16-alpine
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - run: npm install -g swagger-cli
         name: Install Swagger CLI
@@ -44,7 +44,7 @@ jobs:
         name: Create Directory for Artifacts
       - run: swagger-cli bundle transmitter_spec/openapi.yaml > tmp/artifacts/bundled.yaml
         name: Bundle OpenAPI spec
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1
         name: Upload Bundled Spec
         with:
           name: bundled-spec
@@ -59,14 +59,14 @@ jobs:
     steps:
       - run: mkdir -p tmp/artifacts
         name: Create Directory for Artifacts
-      - uses: actions/download-artifact@v2
+      - uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         name: Download Bundled Spec
         with:
           name: bundled-spec
           path: tmp/artifacts
       - run: java -jar /opt/swagger-codegen-cli/swagger-codegen-cli.jar generate -i tmp/artifacts/bundled.yaml -l python-flask -o tmp/artifacts/transmitter
         name: Generate Example Transmitter Server
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1
         name: Upload Generated Spec
         with:
           name: generated-spec
@@ -81,7 +81,7 @@ jobs:
     steps:
       - run: mkdir -p tmp/artifacts
         name: Create Directory for Artifacts
-      - uses: actions/download-artifact@v2
+      - uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         name: Download Generated Spec
         with:
           name: generated-spec
@@ -90,7 +90,7 @@ jobs:
         name: Install Datamodel Code Generator
       - run: datamodel-codegen --input tmp/artifacts/swagger.yaml --enum-field-as-literal one --use-default --strict-nullable --target-python-version 3.9 --use-schema-description --disable-timestamp > tmp/artifacts/models.py
         name: Generate models.py
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1
         name: Upload models.py
         with:
           name: models
@@ -102,11 +102,11 @@ jobs:
     needs: generate_transmitter_server_spec
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - run: mkdir -p tmp/artifacts
         name: Create Directory for Artifacts
-      - uses: actions/download-artifact@v2
+      - uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         name: Download Generated Spec
         with:
           name: generated-spec
@@ -121,11 +121,11 @@ jobs:
     needs: generate_pydantic_models
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - run: mkdir -p tmp/artifacts
         name: Create Directory for Artifacts
-      - uses: actions/download-artifact@v2
+      - uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         name: Download models.py
         with:
           name: models
@@ -139,11 +139,11 @@ jobs:
     name: validate_open_api_spec
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - name: Validate OpenAPI definition
         id: validate
-        uses: char0n/swagger-editor-validate@v1.2.1
+        uses: char0n/swagger-editor-validate@be7a4f764155e14c8753ea02a7d6acb62f80500c # v1.2.1
         with:
           definition-file: examples/transmitter/swagger_server/swagger/swagger.yaml
 
@@ -153,7 +153,7 @@ jobs:
     runs-on: ubuntu-latest
     container: python:3.9
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       - run: pip3 install -r requirements.txt
         name: Install requirements
